@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget Suggestions - SOLVO</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">SOLVO</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="income.html">Income</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="expenses.html">Expenses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="savings.html">Savings</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="suggestions.html">Suggestions</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="bi bi-person-circle"></i>
+                <span id="userName">User</span>
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="../profile/settings.html"
+                    >Settings</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="#" id="logoutBtn">Logout</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+      <div class="row">
+        <div class="col-12">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Budget Suggestions</h1>
+            <div class="d-flex">
+              <select
+                class="form-select me-2"
+                id="monthFilter"
+                style="width: auto"
+              >
+                <option value="">Select Month</option>
+                <!-- Options will be populated dynamically -->
+              </select>
+              <button class="btn btn-primary" id="generateSuggestionsBtn">
+                <i class="bi bi-lightbulb"></i> Generate Suggestions
+              </button>
+            </div>
+          </div>
+
+          <!-- Budget Overview -->
+          <div class="row mb-4">
+            <div class="col-md-3">
+              <div class="card text-white bg-success">
+                <div class="card-body">
+                  <h5 class="card-title">Monthly Income</h5>
+                  <p class="card-text fs-2" id="monthlyIncome">$0.00</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card text-white bg-danger">
+                <div class="card-body">
+                  <h5 class="card-title">Monthly Expenses</h5>
+                  <p class="card-text fs-2" id="monthlyExpenses">$0.00</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card text-white bg-info">
+                <div class="card-body">
+                  <h5 class="card-title">Current Savings</h5>
+                  <p class="card-text fs-2" id="currentSavings">$0.00</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card text-white bg-warning">
+                <div class="card-body">
+                  <h5 class="card-title">Optimal Spending Limit</h5>
+                  <p class="card-text fs-2" id="optimalSpendingLimit">$0.00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Savings Rate Comparison -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header">
+                  <h5>Savings Rate Comparison</h5>
+                </div>
+                <div class="card-body">
+                  <canvas
+                    id="savingsRateChart"
+                    width="400"
+                    height="200"
+                  ></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header">
+                  <h5>Spending Analysis</h5>
+                </div>
+                <div class="card-body">
+                  <canvas
+                    id="spendingAnalysisChart"
+                    width="400"
+                    height="200"
+                  ></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overall Suggestions -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header">
+                  <h5>Overall Budget Suggestions</h5>
+                </div>
+                <div class="card-body">
+                  <div id="overallSuggestions">
+                    <div class="text-center text-muted py-5">
+                      <i class="bi bi-lightbulb" style="font-size: 3rem"></i>
+                      <p class="mt-3">
+                        Select a month and click "Generate Suggestions" to get
+                        personalized budget advice.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Suggestions -->
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header">
+                  <h5>Category-Specific Suggestions</h5>
+                </div>
+                <div class="card-body">
+                  <div id="categorySuggestions">
+                    <div class="text-center text-muted py-5">
+                      <i class="bi bi-tags" style="font-size: 3rem"></i>
+                      <p class="mt-3">
+                        Category suggestions will appear here after generating
+                        suggestions.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Message -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 5">
+      <div
+        id="alertToast"
+        class="toast"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="toast-header">
+          <strong class="me-auto">SOLVO</strong>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="toast"
+          ></button>
+        </div>
+        <div class="toast-body" id="toastMessage">
+          <!-- Message will be inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/suggestions.js"></script>
+  </body>
+</html>

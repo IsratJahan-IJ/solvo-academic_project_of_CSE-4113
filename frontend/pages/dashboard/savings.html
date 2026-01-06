@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Savings Goals - SOLVO</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">SOLVO</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="income.html">Income</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="expenses.html">Expenses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="savings.html">Savings</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="suggestions.html">Suggestions</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="bi bi-person-circle"></i>
+                <span id="userName">User</span>
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="../profile/settings.html"
+                    >Settings</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="#" id="logoutBtn">Logout</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+      <div class="row">
+        <div class="col-12">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Savings Goals</h1>
+            <button class="btn btn-warning" id="addSavingsGoalBtn">
+              <i class="bi bi-plus-circle"></i> Set Savings Goal
+            </button>
+          </div>
+
+          <!-- Savings Summary -->
+          <div class="row mb-4">
+            <div class="col-md-4">
+              <div class="card text-white bg-info">
+                <div class="card-body">
+                  <h5 class="card-title">Total Savings</h5>
+                  <p class="card-text fs-2" id="totalSavings">$0.00</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card text-white bg-success">
+                <div class="card-body">
+                  <h5 class="card-title">Active Goals</h5>
+                  <p class="card-text fs-2" id="activeGoals">0</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card text-white bg-warning">
+                <div class="card-body">
+                  <h5 class="card-title">Monthly Savings Rate</h5>
+                  <p class="card-text fs-2" id="savingsRate">0%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Savings Goals -->
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header">
+                  <h5>Your Savings Goals</h5>
+                </div>
+                <div class="card-body">
+                  <div id="savingsGoalsContainer" class="row">
+                    <!-- Savings goals will be loaded here -->
+                  </div>
+                  <div
+                    id="noSavingsGoalsMessage"
+                    class="text-center text-muted py-5 d-none"
+                  >
+                    <i class="bi bi-piggy-bank" style="font-size: 3rem"></i>
+                    <p class="mt-3">
+                      You haven't set any savings goals yet. Click the "Set
+                      Savings Goal" button to get started!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Savings Chart -->
+          <div class="row mt-4">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header">
+                  <h5>Savings Progress</h5>
+                </div>
+                <div class="card-body">
+                  <canvas id="savingsChart" width="400" height="200"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Savings Goal Modal -->
+    <div class="modal fade" id="addSavingsGoalModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Set Savings Goal</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="addSavingsGoalForm">
+              <div class="mb-3">
+                <label for="goalName" class="form-label">Goal Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="goalName"
+                  placeholder="e.g., Emergency Fund, New Laptop"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="targetAmount" class="form-label"
+                  >Target Amount</label
+                >
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="targetAmount"
+                    step="0.01"
+                    min="0"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="targetDate" class="form-label">Target Date</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="targetDate"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="currentAmount" class="form-label"
+                  >Current Amount (Optional)</label
+                >
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="currentAmount"
+                    step="0.01"
+                    min="0"
+                    value="0"
+                  />
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-warning"
+              id="saveSavingsGoalBtn"
+            >
+              Set Goal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Update Savings Modal -->
+    <div class="modal fade" id="updateSavingsModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Update Savings</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="updateSavingsForm">
+              <input type="hidden" id="updateGoalId" />
+              <div class="mb-3">
+                <label for="updateGoalName" class="form-label">Goal Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="updateGoalName"
+                  readonly
+                />
+              </div>
+              <div class="mb-3">
+                <label for="updateCurrentAmount" class="form-label"
+                  >Current Amount</label
+                >
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="updateCurrentAmount"
+                    step="0.01"
+                    min="0"
+                    required
+                  />
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-warning"
+              id="updateSavingsAmountBtn"
+            >
+              Update Savings
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Message -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 5">
+      <div
+        id="alertToast"
+        class="toast"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="toast-header">
+          <strong class="me-auto">SOLVO</strong>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="toast"
+          ></button>
+        </div>
+        <div class="toast-body" id="toastMessage">
+          <!-- Message will be inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/savings.js"></script>
+  </body>
+</html>

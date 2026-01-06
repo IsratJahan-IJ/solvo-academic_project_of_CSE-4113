@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings - SOLVO</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">SOLVO</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../dashboard/index.html">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../dashboard/income.html">Income</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../dashboard/expenses.html">Expenses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../dashboard/savings.html">Savings</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../dashboard/suggestions.html"
+                >Suggestions</a
+              >
+            </li>
+          </ul>
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="bi bi-person-circle"></i>
+                <span id="userName">User</span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item active" href="#">Settings</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="#" id="logoutBtn">Logout</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+      <div class="row">
+        <div class="col-12">
+          <h1 class="mb-4">Settings</h1>
+
+          <!-- Settings Tabs -->
+          <ul class="nav nav-tabs" id="settingsTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="profile-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#profile"
+                type="button"
+                role="tab"
+              >
+                Profile
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="security-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#security"
+                type="button"
+                role="tab"
+              >
+                Security
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="notifications-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#notifications"
+                type="button"
+                role="tab"
+              >
+                Notifications
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="data-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#data"
+                type="button"
+                role="tab"
+              >
+                Data & Privacy
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="settingsTabsContent">
+            <!-- Profile Tab -->
+            <div class="tab-pane fade show active" id="profile" role="tabpanel">
+              <div class="card mt-3">
+                <div class="card-header">
+                  <h5>Profile Information</h5>
+                </div>
+                <div class="card-body">
+                  <form id="profileForm">
+                    <div class="mb-3">
+                      <label for="fullName" class="form-label">Full Name</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="fullName"
+                        required
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label for="email" class="form-label">Email</label>
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        required
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label for="memberSince" class="form-label"
+                        >Member Since</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="memberSince"
+                        readonly
+                      />
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                      Update Profile
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security Tab -->
+            <div class="tab-pane fade" id="security" role="tabpanel">
+              <div class="card mt-3">
+                <div class="card-header">
+                  <h5>Change Password</h5>
+                </div>
+                <div class="card-body">
+                  <form id="passwordForm">
+                    <div class="mb-3">
+                      <label for="currentPassword" class="form-label"
+                        >Current Password</label
+                      >
+                      <input
+                        type="password"
+                        class="form-control"
+                        id="currentPassword"
+                        required
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label for="newPassword" class="form-label"
+                        >New Password</label
+                      >
+                      <input
+                        type="password"
+                        class="form-control"
+                        id="newPassword"
+                        required
+                      />
+                      <div class="form-text">
+                        Password must be at least 6 characters long.
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label for="confirmPassword" class="form-label"
+                        >Confirm New Password</label
+                      >
+                      <input
+                        type="password"
+                        class="form-control"
+                        id="confirmPassword"
+                        required
+                      />
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                      Change Password
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notifications Tab -->
+            <div class="tab-pane fade" id="notifications" role="tabpanel">
+              <div class="card mt-3">
+                <div class="card-header">
+                  <h5>Notification Preferences</h5>
+                </div>
+                <div class="card-body">
+                  <form id="notificationsForm">
+                    <div class="mb-3 form-check">
+                      <input
+                        type="checkbox"
+                        class="form-check-input"
+                        id="budgetAlerts"
+                        checked
+                      />
+                      <label class="form-check-label" for="budgetAlerts"
+                        >Budget Alerts</label
+                      >
+                      <div class="form-text">
+                        Get notified when you're close to exceeding your budget
+                      </div>
+                    </div>
+                    <div class="mb-3 form-check">
+                      <input
+                        type="checkbox"
+                        class="form-check-input"
+                        id="savingsReminders"
+                        checked
+                      />
+                      <label class="form-check-label" for="savingsReminders"
+                        >Savings Reminders</label
+                      >
+                      <div class="form-text">
+                        Receive reminders to contribute to your savings goals
+                      </div>
+                    </div>
+                    <div class="mb-3 form-check">
+                      <input
+                        type="checkbox"
+                        class="form-check-input"
+                        id="monthlyReports"
+                      />
+                      <label class="form-check-label" for="monthlyReports"
+                        >Monthly Reports</label
+                      >
+                      <div class="form-text">
+                        Get a summary of your financial activity each month
+                      </div>
+                    </div>
+                    <div class="mb-3 form-check">
+                      <input
+                        type="checkbox"
+                        class="form-check-input"
+                        id="tipsSuggestions"
+                        checked
+                      />
+                      <label class="form-check-label" for="tipsSuggestions"
+                        >Tips & Suggestions</label
+                      >
+                      <div class="form-text">
+                        Receive personalized tips to improve your financial
+                        health
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                      Save Preferences
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Data & Privacy Tab -->
+            <div class="tab-pane fade" id="data" role="tabpanel">
+              <div class="card mt-3">
+                <div class="card-header">
+                  <h5>Data Management</h5>
+                </div>
+                <div class="card-body">
+                  <div class="mb-4">
+                    <h6>Export Your Data</h6>
+                    <p class="text-muted">
+                      Download a copy of your financial data in CSV format.
+                    </p>
+                    <button class="btn btn-outline-primary" id="exportDataBtn">
+                      <i class="bi bi-download"></i> Export Data
+                    </button>
+                  </div>
+
+                  <div class="mb-4">
+                    <h6>Delete Your Account</h6>
+                    <p class="text-muted">
+                      Permanently delete your account and all associated data.
+                      This action cannot be undone.
+                    </p>
+                    <button
+                      class="btn btn-outline-danger"
+                      id="deleteAccountBtn"
+                    >
+                      <i class="bi bi-trash"></i> Delete Account
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Account Confirmation Modal -->
+    <div class="modal fade" id="deleteAccountModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Delete Account</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Are you sure you want to delete your account? This action cannot
+              be undone and all your data will be permanently lost.
+            </p>
+            <div class="mb-3">
+              <label for="confirmDeleteEmail" class="form-label"
+                >Please enter your email to confirm:</label
+              >
+              <input
+                type="email"
+                class="form-control"
+                id="confirmDeleteEmail"
+                placeholder="your@email.com"
+              />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+              Delete Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Message -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 5">
+      <div
+        id="alertToast"
+        class="toast"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="toast-header">
+          <strong class="me-auto">SOLVO</strong>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="toast"
+          ></button>
+        </div>
+        <div class="toast-body" id="toastMessage">
+          <!-- Message will be inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/settings.js"></script>
+  </body>
+</html>
